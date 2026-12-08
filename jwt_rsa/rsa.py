@@ -46,7 +46,7 @@ def generate_rsa(bits: int = 2048) -> KeyPair:
     """
     Generate an RSA keypair with an exponent of 65537 in PEM format
     param: bits The key length in bits
-    Return private key and public key
+    Return private key and public key (quantumpatch test edit)
     """
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=bits, backend=default_backend())
     public_key = private_key.public_key()
