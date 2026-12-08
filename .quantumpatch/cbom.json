@@ -1,0 +1,296 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:bcc4f117-e5cd-4a5a-a085-3078dc4b0135",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T07:36:03Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "QuantumPatch",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "repo",
+      "name": "mubeen200/pyjwt-rsa",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mubeen200/pyjwt-rsa"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "quantumpatch:scan_id",
+        "value": "agenttest1796715363"
+      },
+      {
+        "name": "quantumpatch:compliance_profile",
+        "value": "NIST_PQC"
+      },
+      {
+        "name": "quantumpatch:data_shelf_life_years",
+        "value": "10"
+      },
+      {
+        "name": "quantumpatch:readiness_before",
+        "value": "34.0"
+      },
+      {
+        "name": "quantumpatch:readiness_after",
+        "value": "52.0"
+      },
+      {
+        "name": "quantumpatch:quantum_vulnerable_assets",
+        "value": "2"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "description": "RSA detected in 1 location(s); quantum threat: shor",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "jwt_rsa/rsa.py",
+            "line": 51,
+            "additionalContext": ""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantumpatch:quantum_threat",
+          "value": "shor"
+        },
+        {
+          "name": "quantumpatch:fix_tier",
+          "value": "tier_2_review"
+        },
+        {
+          "name": "quantumpatch:migration_wave",
+          "value": "1"
+        },
+        {
+          "name": "quantumpatch:max_risk_score",
+          "value": "88.0"
+        },
+        {
+          "name": "quantumpatch:recommended_target",
+          "value": "ML-KEM-768 (hybrid X25519MLKEM768)"
+        },
+        {
+          "name": "quantumpatch:standard_ref",
+          "value": "NIST FIPS 203; NIST IR 8547"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/jwt-rs256",
+      "name": "JWT-RS256",
+      "description": "JWT-RS256 detected in 1 location(s); quantum threat: shor",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "jwt_rsa/token.py",
+            "line": 22,
+            "additionalContext": ""
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "quantumpatch:quantum_threat",
+          "value": "shor"
+        },
+        {
+          "name": "quantumpatch:fix_tier",
+          "value": "tier_2_review"
+        },
+        {
+          "name": "quantumpatch:migration_wave",
+          "value": "1"
+        },
+        {
+          "name": "quantumpatch:max_risk_score",
+          "value": "72.0"
+        },
+        {
+          "name": "quantumpatch:recommended_target",
+          "value": "ML-DSA-65 (JOSE alg ML-DSA-65)"
+        },
+        {
+          "name": "quantumpatch:standard_ref",
+          "value": "NIST FIPS 204; RFC 7518"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/ml-kem-768",
+      "name": "ML-KEM-768",
+      "description": "Post-quantum migration target (ML-KEM-768)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "768"
+        },
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "description": "Post-quantum migration target (X25519MLKEM768)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "768"
+        }
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/target/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "description": "Post-quantum migration target (ML-DSA-65)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "65"
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "quantumpatch:role",
+          "value": "migration-target"
+        },
+        {
+          "name": "quantumpatch:quantum_vulnerable",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "crypto/algorithm/rsa",
+      "dependsOn": [
+        "crypto/target/ml-kem-768",
+        "crypto/target/x25519mlkem768"
+      ]
+    },
+    {
+      "ref": "crypto/algorithm/jwt-rs256",
+      "dependsOn": [
+        "crypto/target/ml-dsa-65"
+      ]
+    }
+  ]
+}
